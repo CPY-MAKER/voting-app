@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ topic.title }} - 統計結果</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>{{ topic.title }} - 統計結果</h1>
+
+<canvas id="chart" width="600" height="400"></canvas>
+
+<script>
+    const labels = {{ counts.keys() | list | tojson }};
+    const data = {{ counts.values() | list | tojson }};
+
+    console.log("labels:", labels);
+    console.log("data:", data);
+
+    const ctx = document.getElementById('chart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: '票數',
+                data: data
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>

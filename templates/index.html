@@ -1,0 +1,13 @@
+<h1>投票主題列表</h1>
+
+<a href="/create_topic">➕ 建立新投票</a>
+
+<ul>
+  {% for t in topics %}
+    <li>
+      {{ t.title }} — 
+      <a href="/vote/{{ t.id }}">投票</a> |
+      <a href="/result/{{ t.id }}">結果</a>
+    </li>
+  {% endfor %}
+</ul>

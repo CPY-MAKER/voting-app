@@ -1,0 +1,11 @@
+<h1>{{ topic.title }}</h1>
+
+<form method="POST">
+  {% for opt in options %}
+    <label>
+      <input type="radio" name="choice" value="{{ opt }}"> {{ opt }}
+    </label><br>
+  {% endfor %}
+
+  <button type="submit">送出投票</button>
+</form>
